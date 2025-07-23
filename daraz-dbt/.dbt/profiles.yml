@@ -1,0 +1,22 @@
+dbt_postgres:
+  outputs:
+   dev:
+      dbname: airflow
+      host: postgres
+      port: 5432
+      schema: public
+      threads: 1
+      type: postgres
+      user: airflow
+      password: airflow 
+   prod:
+      dbname: airflow
+      host: postgres
+      port: 5432
+      schema: public
+      threads: 1
+      type: postgres
+      user: airflow
+      password: airflow 
+
+  target: dev

@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: incremental
+    description: "This is the intermediate (silver layer) model. It adds a surrogate key and captures the timestamp of when the data was processed."
+    columns:
+      - name: title
+        description: "The name of the book, passed through from staging."
+      - name: price
+        description: "The price of the book in Nepali Rupees."
+      - name: link
+        description: "The Daraz product page link."
+      - name: unit_sold
+        description: "Total number of units sold."
+      - name: rating_count
+        description: "Total number of ratings received."
+      - name: stars
+        description: "Average star rating of the book."
+      - name: author
+        description: "Name of the author extracted from the title."
+      - name: book_id
+        description: "Surrogate key generated using MD5 hash of title and price. Used as the unique identifier for incremental loading."
+      - name: scrapped_at
+        description: "Timestamp when the data was processed into this layer."

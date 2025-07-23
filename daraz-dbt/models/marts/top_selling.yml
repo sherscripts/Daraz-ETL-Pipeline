@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: top_selling
+    description: "This is a gold layer model that shows the top 5 bestselling books with more than 1000 units sold."
+    columns:
+      - name: title
+        description: "The name of the book."
+      - name: total_unit_sold
+        description: "Sum of units sold for each book (aggregated from the incremental model)."
+      - name: book_id
+        description: "Surrogate key used to uniquely identify each book."

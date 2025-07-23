@@ -1,0 +1,24 @@
+# Virtual environments
+venv/
+dbt-venv/
+
+# Jupyter notebooks checkpoint files
+.ipynb_checkpoints/
+
+# Environment files
+.env
+
+# Logs
+*.log
+logs/
+
+# CSV files
+*.csv
+
+# Superset config or data if auto-generated
+superset/
+
+# OS or IDE specific
+.DS_Store
+__pycache__/
+*.pyc

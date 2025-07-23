@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: get_books
+    description: "This staging model pulls raw book data scraped from Daraz and prepares it for further transformation."
+    columns:
+      - name: title
+        description: "The name of the book, including edition or author if available in the title string."
+        tests:
+          - not_null
+
+      - name: price
+        description: "The selling price of the book in Nepali Rupees."
+        tests:
+          - not_null
+          - expect_column_values_to_be_greater_than:
+              value: 0
+
+      - name: link
+        description: "The Daraz URL of the product page for the book."
+
+      - name: unit_sold
+        description: "The total number of units sold, parsed from a string like '1.1K sold'."
+        tests:
+          - not_null
+          - expect_column_values_to_be_greater_than:
+              value: 0
+
+      - name: rating_count
+        description: "Total number of ratings received for the book on Daraz."
+
+      - name: stars
+        description: "The average star rating for the book, typically from 1 to 5."
+
+      - name: author
+        description: "The name of the book's author, extracted from the title or set to 'Unknown' if not found."
